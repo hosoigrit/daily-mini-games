@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<ellipse fill="#0d1727" fill-opacity=".35" cx="256" cy="365" rx="217" ry="31"/>
+  <path fill="#472e49" stroke="#1d2332" stroke-width="9" stroke-linejoin="round" d="m56 269 15-69 17 0-4 64 43-52 13 7-32 59zm-10-76h95l20 14-15 15H47z"/>
+  <path fill="#ffa459" d="M54 200h84l10 8H54z"/>
+  <path fill="#a93830" stroke="#202637" stroke-width="11" stroke-linejoin="round" d="m37 303 23-25 105-37 52-49q41-25 86-23 42 3 78 61l68 20 23 28 8 24-17 28-37 9H58z"/>
+  <path fill="#ed5f36" d="m72 278 106-35 48-42q44-23 78-21 29 2 64 52l-50 28-125 13-57 28z"/>
+  <path fill="#859faf" stroke="#633f4b" stroke-width="6" d="m185 243 49-39q35-21 67-20 27 1 58 48l-70 12z"/>
+  <path fill="#ffd077" d="m101 290 78-34 100-10 42 7-63 32-66 10-45 20h-48l52-26z"/>
+  <path fill="#ffeeb0" d="m361 247 79 15 15 16-88-16z"/>
+  <path fill="#262a3a" d="m37 320 81 6 73-13h127l98 10 63-16-17 24-37 8H53z"/>
+  <path fill="#ef8b4e" d="m367 282 85 1 9 7h-100z"/>
+  <g transform="translate(122 326)"><circle fill="#182332" stroke="#0e1624" stroke-width="8" r="47"/><circle fill="#232c3b" stroke="#edac62" stroke-width="7" r="33"/><path stroke="#edac62" stroke-width="6" stroke-linecap="round" d="M0-8V-28" transform="rotate(0)"/><path stroke="#edac62" stroke-width="6" stroke-linecap="round" d="M0-8V-28" transform="rotate(72)"/><path stroke="#edac62" stroke-width="6" stroke-linecap="round" d="M0-8V-28" transform="rotate(144)"/><path stroke="#edac62" stroke-width="6" stroke-linecap="round" d="M0-8V-28" transform="rotate(216)"/><path stroke="#edac62" stroke-width="6" stroke-linecap="round" d="M0-8V-28" transform="rotate(288)"/><circle fill="#edac62" r="7"/></g><g transform="translate(396 326)"><circle fill="#182332" stroke="#0e1624" stroke-width="8" r="47"/><circle fill="#232c3b" stroke="#edac62" stroke-width="7" r="33"/><path stroke="#edac62" stroke-width="6" stroke-linecap="round" d="M0-8V-28" transform="rotate(0)"/><path stroke="#edac62" stroke-width="6" stroke-linecap="round" d="M0-8V-28" transform="rotate(72)"/><path stroke="#edac62" stroke-width="6" stroke-linecap="round" d="M0-8V-28" transform="rotate(144)"/><path stroke="#edac62" stroke-width="6" stroke-linecap="round" d="M0-8V-28" transform="rotate(216)"/><path stroke="#edac62" stroke-width="6" stroke-linecap="round" d="M0-8V-28" transform="rotate(288)"/><circle fill="#edac62" r="7"/></g>
+</svg>

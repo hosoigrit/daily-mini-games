@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<defs>
+  <linearGradient id="wall" x2="0" y2="1" gradientUnits="objectBoundingBox">
+    <stop stop-color="#67334e"/><stop offset="1" stop-color="#302439"/>
+  </linearGradient>
+  <pattern id="tiles" width="70" height="70" patternUnits="userSpaceOnUse">
+    <rect width="70" height="70" fill="#6e4358"/>
+    <path d="M0 0h70v70H0z" fill="none" stroke="#985775" stroke-width="3"/>
+    <path d="m35 25 10 10-10 10-10-10z" fill="#b5637c" opacity=".35"/>
+  </pattern>
+  <pattern id="belt" width="46" height="26" patternUnits="userSpaceOnUse">
+    <rect width="46" height="26" fill="#422639"/>
+    <path d="M6 3h34M7 22h32" stroke="#703951" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="23" cy="13" r="3" fill="#b87385"/>
+  </pattern>
+  <linearGradient id="glass" x2="0" y2="1" gradientUnits="objectBoundingBox">
+    <stop stop-color="#55928b"/><stop offset="1" stop-color="#274543"/>
+  </linearGradient>
+</defs>
+<rect width="1280" height="720" fill="url(#wall)"/>
+<path d="M0 102h1280v427H0z" fill="url(#tiles)"/>
+<path d="M0 101h1280M0 126h1280M0 528h1280" stroke="#432438" stroke-width="9"/>
+<path d="M0 109h1280M0 518h1280" stroke="#df9a99" stroke-width="4"/>
+<path d="M120 462V291a120 120 0 0 1 240 0v171Zm400 0V291a120 120 0 0 1 240 0v171Zm400 0V291a120 120 0 0 1 240 0v171Z" fill="url(#glass)" stroke="#d98b94" stroke-width="12"/>
+<path d="M120 338h240m160 0h240m160 0h240M240 180v280m400-280v280m400-280v280" fill="none" stroke="#8eb7a5" stroke-width="8" opacity=".62"/>
+<path d="M129 447h222m178 0h222m178 0h222" stroke="#1d3631" stroke-width="12"/>
+<g fill="#b7d4b5" opacity=".28">
+  <path d="m153 265 40-70 23-7-60 101Zm401 0 39-71 23-7-60 101Zm400 0 39-71 23-7-60 101Z"/>
+  <path d="m258 351 88-100 10 18-90 109Zm400 0 87-100 10 18-90 109Zm400 0 87-100 10 18-90 109Z"/>
+</g>
+<path d="M14 232h64v116l-20 18H33l-19-18Zm399 0h64v116l-20 18h-25l-19-18Zm400 0h64v116l-20 18h-25l-19-18Zm400 0h53v116l-18 18h-17l-18-18Z" fill="#664764" stroke="#452c44" stroke-width="7"/>
+<path d="M21 250h51m348 0h51m349 0h51m348 0h43" stroke="#ce8894" stroke-width="5"/>
+<path d="M45 366v29m400-29v29m400-29v29m394-29v29" stroke="#402238" stroke-width="7"/>
+<path d="M0 414h1280" stroke="#45283e" stroke-width="30"/>
+<path d="M0 404h1280" stroke="#c0708b" stroke-width="7"/>
+<path d="M0 424h1280" stroke="#946476" stroke-width="4"/>
+<path d="M0 468h1280v52H0z" fill="#492b41"/>
+<path d="M0 480h1280v27H0z" fill="url(#belt)"/>
+<path d="M0 472h1280m0 41H0" stroke="#d28d91" stroke-width="5"/>
+<path d="M0 559h1280v161H0z" fill="#392b43"/>
+<path d="M0 574h1280m0 57H0m0 52h1280" stroke="#60425b" stroke-width="4"/>
+</svg>

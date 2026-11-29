@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <defs>
+    <linearGradient id="hall" x2="0" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#0c1425"/><stop offset="1" stop-color="#182e3a"/>
+    </linearGradient>
+    <linearGradient id="deck" x2="0" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#284651"/><stop offset="1" stop-color="#111b2d"/>
+    </linearGradient>
+    <pattern id="tile" width="64" height="64" patternUnits="userSpaceOnUse">
+      <path d="M64 0H0V64" fill="none" stroke="#263c51" stroke-width="1"/>
+      <circle cx="9" cy="9" r="2" fill="#394e63"/>
+    </pattern>
+  </defs>
+  <path fill="url(#hall)" d="M0 0h1280v720H0z"/>
+  <path fill="#1b293c" d="M0 110h1280v18H0zm0 400h1280v20H0z"/>
+  <path fill="url(#tile)" d="M0 122h1280v389H0z"/>
+  <path fill="#202f44" stroke="#496575" stroke-width="5" d="M0 232h89l22 24h194l19-24h287l23 24h252l26-24h216l24 24h128v155h-136l-22-30H900l-27 30H646l-24-30H347l-26 30H111l-31-30H0z"/>
+  <path fill="none" stroke="#173447" stroke-width="27" d="M-18 310h106l33-28h183l32 28h265l32-28h231l32 28h218l32-28h150"/>
+  <path fill="none" stroke="#58a9ae" stroke-width="4" d="M-18 310h106l33-28h183l32 28h265l32-28h231l32 28h218l32-28h150"/>
+  <path fill="#5ed6c4" d="M139 274h23v14h-23zm119 0h19v14h-19zm415 0h22v14h-22zm131 0h20v14h-20zm368 0h29v14h-29z"/>
+  <path fill="none" stroke="#587891" stroke-width="3" d="M54 135v46l28 29v34m220-105v42l-50 48v21m156-110v28l-31 25h-41l-22 25m186-79v43l42 44v14m81-99v80m113-79v46l49 41v19m183-106v44l-38 35v22m189-96v58m109-53v45l-27 31v22"/>
+  <g fill="#25374d" stroke="#547184" stroke-width="3">
+    <path d="M124 343h93l20 18v75l-19 19h-94l-14-15v-83z"/>
+    <path d="M354 369h149v69H354z"/>
+    <path d="M557 343h138l19 19v61l-20 21H553l-17-22v-60z"/>
+    <path d="M789 376h124v61H789z"/>
+    <path d="M995 345h125l22 25v63l-29 22H995l-17-19v-76z"/>
+  </g>
+  <g fill="none" stroke="#5eacab" stroke-width="2">
+    <path d="M136 400h21l6-18 9 34 10-19h26m164 20h24l17-20h49l13 20h14m71-34h31l11 26h22l18-20h28m136 26h25l19-18h42m107-3h25l10-20 19 37 17-18h28"/>
+  </g>
+  <g fill="#f4bd78">
+    <circle cx="126" cy="422" r="4"/><circle cx="154" cy="422" r="4"/>
+    <circle cx="568" cy="415" r="4"/><circle cx="683" cy="415" r="4"/>
+    <circle cx="1005" cy="423" r="4"/><circle cx="1116" cy="423" r="4"/>
+  </g>
+  <path d="M0 522h1280v198H0z" fill="url(#deck)"/>
+  <path d="M0 548h1280m-1280 44h1280m-1280 65h1280M16 720l257-198m54 198 169-198m140 198V522m189 198L780 522m232 198L965 522m213 198-84-198" fill="none" stroke="#3b596a" stroke-width="2"/>
+  <path d="M0 542h1280v8H0z" fill="#172934"/>
+  <path d="M16 545h1248" fill="none" stroke="#68a9af" stroke-width="3" stroke-dasharray="36 11"/>
+  <path d="M0 0h1280v39H0z" fill="#111c2e"/>
+  <path d="M56 36h1168" stroke="#52758c" stroke-width="2" stroke-dasharray="28 6"/>
+</svg>
