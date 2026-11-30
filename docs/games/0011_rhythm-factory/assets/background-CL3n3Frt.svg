@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+  <defs>
+    <linearGradient id="void" x2="0" y2="1"><stop stop-color="#090d2a"/><stop offset=".62" stop-color="#232552"/><stop offset="1" stop-color="#44366a"/></linearGradient>
+    <linearGradient id="glass" x2="0" y2="1"><stop stop-color="#668bef" stop-opacity=".16"/><stop offset=".75" stop-color="#5763a0" stop-opacity="0"/><stop offset="1" stop-color="#5646a1" stop-opacity=".36"/></linearGradient>
+    <linearGradient id="dock" x2="0" y2="1"><stop stop-color="#252740"/><stop offset="1" stop-color="#111827"/></linearGradient>
+    <linearGradient id="planet" x2=".85" y2="1"><stop stop-color="#b27aec"/><stop offset=".38" stop-color="#554986"/><stop offset="1" stop-color="#212446"/></linearGradient>
+    <clipPath id="window"><path d="M178 93h924l108 127v274H70V220z"/></clipPath>
+  </defs>
+  <path fill="url(#void)" d="M0 0h1280v720H0z"/>
+  <g clip-path="url(#window)">
+    <path d="M12 350Q390 55 675 164t611 55M75 388q307-256 584-146t647-69" fill="none" stroke="#8d83e3" stroke-width="60" opacity=".06"/>
+    <g fill="#e2ddff" opacity=".72">
+      <circle cx="120" cy="248" r="2"/><circle cx="149" cy="290" r="1.7"/><circle cx="196" cy="230" r="2.6"/><circle cx="211" cy="139" r="2"/><circle cx="240" cy="317" r="1.2"/><circle cx="258" cy="188" r="1.4"/><circle cx="295" cy="389" r="2"/><circle cx="328" cy="148" r="2"/><circle cx="350" cy="260" r="1"/><circle cx="363" cy="209" r="1.5"/><circle cx="408" cy="143" r="1.8"/><circle cx="420" cy="372" r="1"/><circle cx="446" cy="274" r="2.1"/><circle cx="479" cy="192" r="2"/><circle cx="519" cy="320" r="1.7"/><circle cx="535" cy="159" r="1.1"/><circle cx="576" cy="233" r="2.2"/><circle cx="602" cy="301" r="1.4"/><circle cx="633" cy="188" r="1.9"/><circle cx="668" cy="134" r="1.4"/><circle cx="718" cy="230" r="1.4"/><circle cx="756" cy="158" r="2.5"/><circle cx="794" cy="313" r="1.8"/><circle cx="806" cy="190" r="1.6"/><circle cx="814" cy="394" r="1.5"/><circle cx="842" cy="119" r="2"/><circle cx="966" cy="150" r="1.7"/><circle cx="1017" cy="173" r="2"/><circle cx="1047" cy="305" r="2.2"/><circle cx="1079" cy="249" r="1.2"/><circle cx="1090" cy="198" r="1.5"/><circle cx="1180" cy="272" r="2.2"/><circle cx="1190" cy="350" r="1.5"/>
+    </g>
+    <path d="M308 174v18m-9-9h18m334 54v24m-12-12h24m429 115v24m-12-12h24" stroke="#9ec9ff" stroke-width="2" opacity=".78"/>
+    <circle cx="921" cy="297" r="109" fill="#7761ba" opacity=".15"/>
+    <circle cx="921" cy="297" r="91" fill="url(#planet)" stroke="#bb9ff1" stroke-opacity=".34" stroke-width="2"/>
+    <path d="M835 268q68-30 151-14m-148 19q71-20 160-10m-122 99q52 8 100-14" fill="none" stroke="#e0bddf" stroke-width="6" opacity=".17"/>
+    <ellipse cx="921" cy="304" rx="145" ry="27" transform="rotate(-17 921 304)" fill="none" stroke="#d3b0df" stroke-opacity=".42" stroke-width="3" stroke-dasharray="255 43 198 66"/>
+    <path fill="url(#glass)" d="M0 0h1280v500H0z"/>
+  </g>
+  <path d="M0 0h1280v179l-128-82H128L0 179zM0 205l54-61h71l-62 74v267l-63 48zm1280 0-54-61h-71l62 74v267l63 48z" fill="#141829"/>
+  <path d="M82 171l66-75h984l66 75M0 517l72-42h1136l72 42" fill="none" stroke="#545c84" stroke-width="8"/>
+  <path d="M154 111h154m84 0h135m183 0h149m109 0h151M61 477h164m830 0h164" stroke="#84deff" opacity=".55" stroke-width="3"/>
+  <path d="M435 95l-15 384m425-384 15 384" stroke="#282947" stroke-width="9"/>
+  <path d="M437 96l-15 384m421-384 15 384" stroke="#6974aa" stroke-width="1" opacity=".7"/>
+  <path d="M0 512h1280v208H0z" fill="url(#dock)"/>
+  <path d="M0 638h1280M167 510 0 720m378-210-96 210m230-210-40 210m296-210 40 210m94-210 96 210m115-210 167 210" fill="none" stroke="#6b709b" opacity=".28" stroke-width="2"/>
+  <path d="M0 513h1280M53 548h208m758 0h208M0 665h192m896 0h192" stroke="#8176bd" opacity=".42" stroke-width="3"/>
+  <path d="M26 586h114l20-16m1094 16h-114l-20-16M343 622h95m404 0h95" fill="none" stroke="#67d8fa" stroke-width="3" opacity=".46"/>
+  <path d="M40 706l17-19h49l-17 19zm1200 0-17-19h-49l17 19z" fill="#efa784" opacity=".55"/>
+</svg>

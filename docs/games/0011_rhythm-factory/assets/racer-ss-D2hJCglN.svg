@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<ellipse fill="#0d1727" fill-opacity=".35" cx="256" cy="365" rx="217" ry="31"/>
+  <path fill="#24323d" stroke="#152339" stroke-width="10" stroke-linejoin="round" d="m45 291 25-58 45-11 59 17 14 18-84 43zm348-44 25-27 19 9-9 35z"/>
+  <path fill="#f3c86b" d="m57 274 25-37 33-8 49 15-37 10z"/>
+  <path fill="#bd322b" stroke="#172234" stroke-width="11" stroke-linejoin="round" d="m28 310 28-35 61-14 56-6 52-60 49-20q42-6 67 23l40 38 58 13 30 29 19 49-24 13h-72l-49-11H169l-52 12H49z"/>
+  <path fill="#f16b38" d="m53 288 132-30 48-53 44-19q33-6 59 20l38 36-58 27-133 4-62 39H58z"/>
+  <path fill="#7ab3ba" stroke="#583c51" stroke-width="6" d="m193 251 46-42 43-17q29-5 49 19l32 29-47 13z"/>
+  <path fill="#cfdfd5" d="m229 236 49-30 25-6 16 10-39 12-38 21z"/>
+  <path fill="#ffe39a" d="m100 294 91-34 117-7-39 24-66 10-62 35H93l60-32z"/>
+  <path fill="#f7ba5a" d="M177 319h151l-11 11H163z"/>
+  <path fill="#ffe3a4" d="m383 250 56 11 22 19-69-10zm-325 39 41-11-20 19-28 3z"/>
+  <path fill="#282e43" d="m351 281 89 5-27 11-64-4z"/>
+  <path fill="#fff0b9" stroke="#703f3d" stroke-width="3" d="m226 288 14-11 14 11-5 16-9 6-9-6z"/>
+  <path fill="#bb402e" d="m233 288 7-5 7 5-7 12z"/>
+  <g transform="translate(121 327)"><circle fill="#182332" stroke="#0e1624" stroke-width="8" r="49"/><circle fill="#232c3b" stroke="#f0df9c" stroke-width="7" r="35"/><path stroke="#f0df9c" stroke-width="6" stroke-linecap="round" d="M0-8V-30" transform="rotate(0)"/><path stroke="#f0df9c" stroke-width="6" stroke-linecap="round" d="M0-8V-30" transform="rotate(72)"/><path stroke="#f0df9c" stroke-width="6" stroke-linecap="round" d="M0-8V-30" transform="rotate(144)"/><path stroke="#f0df9c" stroke-width="6" stroke-linecap="round" d="M0-8V-30" transform="rotate(216)"/><path stroke="#f0df9c" stroke-width="6" stroke-linecap="round" d="M0-8V-30" transform="rotate(288)"/><circle fill="#f0df9c" r="7"/></g><g transform="translate(401 327)"><circle fill="#182332" stroke="#0e1624" stroke-width="8" r="49"/><circle fill="#232c3b" stroke="#f0df9c" stroke-width="7" r="35"/><path stroke="#f0df9c" stroke-width="6" stroke-linecap="round" d="M0-8V-30" transform="rotate(0)"/><path stroke="#f0df9c" stroke-width="6" stroke-linecap="round" d="M0-8V-30" transform="rotate(72)"/><path stroke="#f0df9c" stroke-width="6" stroke-linecap="round" d="M0-8V-30" transform="rotate(144)"/><path stroke="#f0df9c" stroke-width="6" stroke-linecap="round" d="M0-8V-30" transform="rotate(216)"/><path stroke="#f0df9c" stroke-width="6" stroke-linecap="round" d="M0-8V-30" transform="rotate(288)"/><circle fill="#f0df9c" r="7"/></g>
+</svg>
