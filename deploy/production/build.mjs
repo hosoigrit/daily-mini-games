@@ -7,10 +7,10 @@ process.chdir(dirname(fileURLToPath(import.meta.url)))
 const ci=process.env.WORKERS_CI_BRANCH
 if(ci && ci!=='release/production') throw Error('Production release branch required')
 const lock=JSON.parse(readFileSync('inventory.json'))
-assert.equal(Object.keys(lock).length,291)
+assert.equal(Object.keys(lock).length,298)
 const temp=mkdtempSync('.verified-')
 for(const [path,hash] of Object.entries(lock)){
- assert(/^(index\.html|games\/00(0[1-9]|1[0-4])_[\w-]+\/[\w./-]+)$/.test(path))
+ assert(/^(index\.html|games\/00(0[1-9]|1[0-5])_[\w-]+\/[\w./-]+)$/.test(path))
  assert(!path.split('/').some(k=>k.startsWith('.')||['tests','fixtures','docs','deploy'].includes(k)))
  const src=resolve('../../docs',path)
  assert.equal(realpathSync(src),src)
@@ -22,7 +22,7 @@ for(const [path,hash] of Object.entries(lock)){
 }
 const home=readFileSync(temp+'/index.html','utf8')
 const links=[...home.matchAll(/class="card" href="\.\/(games\/(\d{4})_[\w-]+\/)"/g)]
-assert.deepEqual(links.map(x=>+x[2]).sort((a,b)=>a-b),Array.from({length:14},(_,i)=>i+1))
+assert.deepEqual(links.map(x=>+x[2]).sort((a,b)=>a-b),Array.from({length:15},(_,i)=>i+1))
 for(const [,dir] of links){
  assert(lock[dir+'index.html'])
  const html=readFileSync(temp+'/'+dir+'index.html','utf8')
@@ -35,4 +35,4 @@ for(const [,dir] of links){
 assert(!home.includes('開発候補'))
 assert(!readFileSync(temp+'/games/0013_gravity-shift/index.html','utf8').includes('開発候補'))
 renameSync(temp,'dist')
-console.log('Verified 14 game entries and 291 assets')
+console.log('Verified 15 game entries and 298 assets')

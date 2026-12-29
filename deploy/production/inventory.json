@@ -289,5 +289,12 @@
   "games/0014_mochi-rocket/src/storage.js": "9a3c942f6e6014f3f68b295e0da693a0b529194360ae1ebc377bce394c79b3e1",
   "games/0014_mochi-rocket/src/ui.js": "faae340f22b38966542f5678e1ee2af3dd2f4ccaca02116c8129990aab9f94ec",
   "games/0014_mochi-rocket/styles.css": "29f70c856643354d2fcf965206cafdaf925b45b2acf711e4b170175f72fbe66c",
-  "index.html": "500e4cdeb7182b72b318afa1ea853812fd116cfadc6bb1493d61aa465ca6c355"
+  "games/0015_mint-lock/ambient.mp3": "e60bae9b1995b043a671ce5b6240a067b25637c62ce26f8c3aadb0f4192bd9e9",
+  "games/0015_mint-lock/app.js": "e8323054a6949dbfe91cb55cdb32f1334ef98168ef7f73a704f89c5bcbe4efc6",
+  "games/0015_mint-lock/board.js": "65544430e649334c68e94a599ba3640faea8fcae582603ee7fad9e37fb635fb4",
+  "games/0015_mint-lock/data.js": "d9e66838b541628d3a9c704f96bc180dca396b4236f397a38b5c60e8e4ac4a0d",
+  "games/0015_mint-lock/engine.mjs": "5949a19bb393a30e0246a205759362c53b637e2234739d5909537c494a590fc3",
+  "games/0015_mint-lock/index.html": "e1fb3777999f567989d95f5d8387fded7f4cdc54f776e73c014cc8331e1e6599",
+  "games/0015_mint-lock/style.css": "fdb80950adb4f1adc9ebb0b14a49a3797581aac482d3b0d84c0f26871c7a7fbc",
+  "index.html": "b210793a910a54d9d51cee45a96285deff2401ec638b6566ebe4a11d4825b816"
 }
