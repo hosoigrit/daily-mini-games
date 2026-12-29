@@ -1,5 +1,6 @@
 {
   "about/index.html": "dcd41ffa1ff7e574a778c5c9cc9e380385c5199bc833edd85403f22ea9b4e086",
+  "ads.txt": "b15d97817c82024a50ac561d7f15c29079db981d8663acc62c83103f45d3a4b9",
   "contact/index.html": "de1bbaa49761b6c68e79a210d17f31ec0f9469660e2c610d61e982744f3d95da",
   "faq/index.html": "bc22516bbfce0a9c5453a70f0002cef4573c7096c3116adab8f20abe5fd8e2a2",
   "games/0001_target-tap/game-logic.js": "ecfb46f1533f72fbee0671f0aa03f68f887c320541c190a56c4d7241a9a6553b",
@@ -314,7 +315,7 @@
   "guide/0013_gravity-shift/index.html": "89c3565ae26eb1376895b126a19682e03d687d388b84e97d906de71cb14d38a4",
   "guide/0014_mochi-rocket/index.html": "62409afcb5babe020f479e5d84462047e61601bbb1cb9d2e8d03c40a7cd8cd7f",
   "guide/0015_mint-lock/index.html": "a0447156c915f1f992dda626ca122053f204f98ba557d29667f2885b18f33cf8",
-  "index.html": "c3d603855894231e10b1d2572c2dd964db5f26c64b3d75b1d89d5e91e6d7d3a3",
+  "index.html": "945d7ed6f2a1d7f6f858946c77d2b294e0cfc2dfd30e6150b706fc1329856ea4",
   "news/index.html": "65356414daa892b2241cbabf7fa24884ca58bd5fece8f1811b876eff8013ea50",
   "privacy/index.html": "d737c2dc5ec3aafd43fc64dda6cda0d18116987b7e5a1efd2fae430d9cda5fff",
   "sitemap.xml": "67cb132d3070439ea2ecee24e148292f4177e551e97a3707076c447b7c4f7d98",
