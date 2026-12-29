@@ -35,4 +35,4 @@ for(const [,dir] of links){
 assert(!home.includes('開発候補'))
 assert(!readFileSync(temp+'/games/0013_gravity-shift/index.html','utf8').includes('開発候補'))
 renameSync(temp,'dist')
-console.log('Verified 14 game entries and 291 assets')
+console.log('Production aed713b: verified 14 game entries and 291 assets')
