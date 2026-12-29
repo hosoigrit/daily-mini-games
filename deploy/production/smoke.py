@@ -26,7 +26,7 @@ with sync_playwright() as pw:
         page.goto(base)
         page.wait_for_selector('nav button')
         assert page.evaluate('document.documentElement.scrollWidth<=innerWidth'),width
-        assert page.locator('.card').count()==14
+        assert page.locator('.card').count()==15
         page.get_by_role('button',name='アクション',exact=True).click()
         assert page.locator('.card:visible').count()==1
         assert 'もちロケット' in page.locator('.card:visible').inner_text()
