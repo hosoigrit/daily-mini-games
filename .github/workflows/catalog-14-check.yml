@@ -1,0 +1,38 @@
+name: Catalog 14 preflight
+on:
+  push:
+    branches: [sync/cloudflare-13-catalog]
+    paths: ['.github/workflows/catalog-14-check.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    if: github.repository == 'hosoigrit/daily-mini-games' && github.event.before == 'c0380fc8fd1a9257c2f903227bac0ae3f58babc8' && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Fetch candidate
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          git init -q
+          auth=$(printf 'x-access-token:%s' "$TOKEN" | base64 -w0)
+          echo "::add-mask::$auth"
+          git -c http.extraheader="AUTHORIZATION: basic $auth" fetch --no-tags --depth=2 "https://github.com/$GITHUB_REPOSITORY.git" "$GITHUB_SHA"
+          git checkout -q --detach FETCH_HEAD
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-parse HEAD^)" = "c0380fc8fd1a9257c2f903227bac0ae3f58babc8"
+          git diff --exit-code HEAD^ HEAD -- 'docs/games/000*' 'docs/games/001[0-3]*'
+      - name: Check catalog, assets and traffic game
+        run: |
+          node deploy/production/build.mjs
+          node --test games/0006_traffic-panic/tests/{browser-controller,persistence}.test.mjs
+      - name: Chromium entry smoke
+        working-directory: deploy/production
+        run: |
+          python3 -m venv "$RUNNER_TEMP/pw"
+          source "$RUNNER_TEMP/pw/bin/activate"
+          python -m pip install --only-binary=:all: playwright==1.62.0
+          python -m playwright install chromium --only-shell
+          python smoke.py

@@ -1,0 +1,32 @@
+@font-face{font-family:LocalJP;src:url(data/jp.otf);font-weight:900}
+*{box-sizing:border-box;touch-action:none;user-select:none;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:#f4eae0;color:#242221;font:900 16px 'Hiragino Maru Gothic ProN',LocalJP,'Yu Gothic','Noto Sans CJK JP',sans-serif;display:grid;place-items:center;height:100dvh;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);overflow:hidden}
+main{position:relative;height:100%;max-height:calc((100vw - env(safe-area-inset-left) - env(safe-area-inset-right))*16/9);aspect-ratio:9/16;background:#fffcfa;overflow:hidden;border-radius:24px;container-type:size;box-shadow:0 15px 55px #94561f18}
+canvas,section{position:absolute;inset:0;width:100%;height:100%}
+section{display:flex;align-items:center;justify-content:space-between;flex-direction:column;text-align:center;padding:6cqw 5cqw;font-size:5cqw;pointer-events:none;-webkit-text-stroke:.04em}
+button{pointer-events:auto;border:0;background:#fffcfaf5;color:inherit;border-radius:999px;min-width:max(44px,13cqw);min-height:max(44px,13cqw);font:inherit;cursor:pointer;padding:0 3cqw;box-shadow:0 1cqw 0 #71490a14}
+button:active{transform:scale(.94)}
+button:disabled{color:#726a66;cursor:default}
+.row{display:flex;justify-content:space-between;align-items:center;width:100%;gap:2cqw}
+.primary{background:#242221;color:white;width:100%;font-size:9cqw;letter-spacing:.1em;min-height:max(44px,23cqw);position:relative}
+.primary:after{content:'➜';background:#ffd83d;color:#222;position:absolute;right:4cqw;width:14cqw;height:14cqw;line-height:14cqw;top:50%;transform:translateY(-50%);border-radius:50%}
+h1,h2,p{margin:0}h1{font-size:21cqw;line-height:1.1;letter-spacing:-.07em;transform:rotate(-4deg);-webkit-text-stroke:.075em}
+h1 span{font-size:10cqw;display:block;letter-spacing:.02em;margin-bottom:3cqw}
+h1 b{display:block;font-size:17cqw}
+h2{font-size:10cqw;letter-spacing:.03em;-webkit-text-stroke:.065em}
+.pill{border-radius:999px;padding:2cqw 4cqw;background:#fffcfaf2}
+.stage{position:absolute;transform:translate(-50%,-50%);width:17cqw;height:17cqw;font-size:8cqw}
+.stage:active{transform:translate(-50%,-50%) scale(.94)}
+.stage i{position:absolute;bottom:-1cqw;right:-3cqw;font:900 4cqw sans-serif;background:#222;color:#ffe58a;border-radius:8cqw;padding:1cqw}
+.active{background:#ffd83d;outline:1cqw solid white}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:4cqw;width:100%}
+.grid button{height:45cqw;border-radius:6cqw;display:flex;flex-direction:column;justify-content:end;align-items:center;padding-bottom:3cqw}
+.grid img{width:28cqw}
+.stack{display:grid;gap:4cqw;width:100%}
+.stack button{font-size:6cqw;min-height:max(44px,16cqw)}
+small{position:absolute;top:12%;left:15%;background:#ffe58a;border-radius:9px;font-size:4cqw}
+.play{padding:2.5cqw 3cqw 5cqw}
+.tip{position:absolute;top:12%;background:#fff9dfeb;font-size:4.1cqw;padding:1.5cqw 4cqw;border-radius:99px}
+@media(max-aspect-ratio:9/16){main{border-radius:0}}
+@media(max-height:490px){main{overflow:auto}section:not(.play){height:auto;min-height:100%;gap:3px;pointer-events:auto;touch-action:pan-y}.row{flex-wrap:wrap}button{touch-action:pan-y}}
+@media(max-height:490px){.tip{top:16%}.play{padding:0 2cqw}.play .row{flex-wrap:nowrap}.play .pill{padding:2cqw}}
