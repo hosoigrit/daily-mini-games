@@ -26,7 +26,7 @@ with sync_playwright() as pw:
         page.goto(base)
         page.wait_for_selector('nav button')
         assert page.evaluate('document.documentElement.scrollWidth<=innerWidth'),width
-        assert page.locator('.card').count()==16
+        assert page.locator('.card').count()==17
         page.get_by_role('button',name='アクション',exact=True).click()
         assert page.locator('.card:visible').count()==1
         assert 'もちロケット' in page.locator('.card:visible').inner_text()
@@ -35,6 +35,10 @@ with sync_playwright() as pw:
         assert page.goto(url).status==200
         page.wait_for_load_state('networkidle')
         assert page.title() and page.locator('body').is_visible()
+        if '0017_' in url:
+            page.locator('[data-c="practice"]').click()
+            page.locator('[data-c="skip"]').click()
+            page.locator('[data-c="new"]').wait_for()
         if '0016_' in url:
             page.locator('[data-k=go]').click()
             page.locator('[data-k=practice]').click()
