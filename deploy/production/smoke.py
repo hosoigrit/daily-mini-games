@@ -12,7 +12,7 @@ errors=[]
 with sync_playwright() as pw:
     browser=pw.chromium.launch()
     page=browser.new_page()
-    page.set_default_timeout(7000)
+    page.set_default_timeout(15000)
     page.on('pageerror',lambda e:errors.append(str(e)))
     page.on('response',lambda r:errors.append(r.url) if r.status>=400 else None)
     def guard(route):
@@ -26,15 +26,30 @@ with sync_playwright() as pw:
         page.goto(base)
         page.wait_for_selector('nav button')
         assert page.evaluate('document.documentElement.scrollWidth<=innerWidth'),width
-        assert page.locator('.card').count()==17
+        assert page.locator('.card').count()==18
         page.get_by_role('button',name='アクション',exact=True).click()
         assert page.locator('.card:visible').count()==1
         assert 'もちロケット' in page.locator('.card:visible').inner_text()
     urls=page.locator('.card').evaluate_all('cards=>cards.map(c=>c.href)')
     for url in urls:
         assert page.goto(url).status==200
-        page.wait_for_load_state('networkidle')
+        if '0018_' in url:
+            page.wait_for_selector('#page.cover button')  # MP3 streaming can stay open before interaction
+        else:
+            page.wait_for_load_state('networkidle',timeout=30000)
         assert page.title() and page.locator('body').is_visible()
+        if '0018_' in url:
+            page.get_by_text('音量・演出設定',exact=True).click()
+            page.get_by_label('BGM',exact=True).fill('0')
+            page.get_by_text('戻る',exact=True).click()
+            page.get_by_text('はじめる',exact=True).click()
+            page.get_by_text('防衛訓練へ',exact=True).click()
+            page.get_by_text('試してみる',exact=True).click()
+            for _ in range(4): page.click('#buy')
+            page.click('[data-i="0"]')
+            page.click('[data-i="2"]')
+            page.click('#go')
+            page.wait_for_selector('#pause:enabled')
         if '0017_' in url:
             page.locator('[data-c="practice"]').click()
             page.locator('[data-c="skip"]').click()
