@@ -1,0 +1,259 @@
+<!doctype html><html lang=ja><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><title>LAST WALL｜最後の城壁</title>
+<style>
+*{box-sizing:border-box;touch-action:manipulation;user-select:none;-webkit-user-select:none}body{margin:0;background:#060d19;color:#fff2cc;font:bold 14px system-ui;text-align:center}main{max-width:530px;height:100vh;height:100dvh;min-height:530px;display:flex;flex-direction:column;margin:auto;background:#101e35;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);box-shadow:0 0 65px #243756}
+button,select{font:bold 14px system-ui;color:inherit;background:linear-gradient(#314970,#101b34);border:1px solid #bb9356;border-radius:11px;min-height:44px;cursor:pointer;padding:4px;box-shadow:inset 0 1px #ffffff3b,0 2px 3px #0006}button:disabled{filter:grayscale(.75);opacity:.6}button:active{transform:translateY(1px)}.gold{background:linear-gradient(#fff1a0,#e49b37);color:#321c0b;border:2px solid #fff1ad}header,footer,nav{display:flex;gap:5px;align-items:center;padding:5px 8px;justify-content:space-between}header{border-bottom:2px solid #daae66}header button{min-width:45px}b{color:#ffda76}small{font:11px system-ui;display:block}section{position:relative;flex:1;min-height:0;overflow:hidden}canvas{width:100%;height:100%;display:block}#tip,#boss{position:absolute;bottom:4%;left:50%;transform:translateX(-50%);background:#081328e8;padding:6px 12px;border:1px solid #d5aa67;border-radius:16px;white-space:nowrap;font-size:12px;pointer-events:none}#boss{top:3%;bottom:auto;width:78%}#slots{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;padding:4px 8px;background:linear-gradient(#907a6b,#473b3b);border-block:2px solid #f1c996}#slots button{min-width:0;height:clamp(46px,7.3vh,70px);position:relative;background:radial-gradient(#676378,#222638);touch-action:none;padding:0;font-size:24px}#slots canvas{display:block;object-fit:contain}em{font: bold 11px system-ui;position:absolute;right:0;bottom:0;background:#171322de;border-radius:5px;padding:1px;color:#ffdd77}.on{outline:3px solid #ffde69;z-index:1;filter:brightness(1.3)}#life{display:flex;align-items:center;gap:7px;padding:6px 12px;font-size:12px}progress{flex:1;width:60%;height:13px;accent-color:#72e450}footer button,nav>*{flex:1}footer button{font-size:12px;border-radius:22px}footer strong{display:block;font-size:21px}#buy{flex:1.55;font-size:16px}nav{padding-top:1px}nav button{font-size:12px}#go{flex:1.6;font-size:16px}#panel{position:absolute;top:45%;left:50%;transform:translate(-50%,-50%);width:86%;padding:14px;border:2px solid #dbb470;border-radius:18px;background:linear-gradient(#203351ed,#071224f7);box-shadow:0 8px 25px #0008}h1{font: bold clamp(25px,8vw,38px) Georgia;color:#ffdf92;margin:0;letter-spacing:2px}p{font-size:13px;line-height:1.7;margin:6px}#panel button{min-width:44%;margin:3px}select,option{background:#203452} [hidden]{display:none!important}@media(max-height:650px){#panel{width:98%}#panel button{min-width:28%;font-size:12px}#tip{bottom:0}nav button{font-size:11px}#panel{padding:6px}p{margin:2px;line-height:1.3}h1{font-size:22px}footer,header{padding-block:2px}}
+#page{position:fixed;inset:0;margin:auto;max-width:530px;background:linear-gradient(#06163933,#03091aaf),center/cover url(./forest.png);z-index:9;overflow:auto;padding:6vh 12px 40px}article{background:linear-gradient(#162e50f7,#070e1afa);border:2px solid #e2bc72;border-radius:22px;padding:22px 13px;box-shadow:0 8px 35px #010817}article p{white-space:pre-line;margin:12px auto 18px}article small{letter-spacing:4px;color:#ffd37a}article button,article label{display:block;width:96%;margin:7px auto;padding:9px;white-space:pre-line}article button{display:inline-block;margin:4px 1%}article input{width:70%;vertical-align:middle}.rows{display:grid;grid-template-columns:1fr 1fr;text-align:left;gap:5px}.rows div{background:#263756;padding:9px;font-size:12px;border-radius:6px}#warn:not(:empty){position:fixed;top:0;left:0;right:0;background:#961929;z-index:15}#tip{white-space:normal;width:92%}#slots button{min-width:0}nav>*{min-width:0}#money{font-size:12px}#page:not([hidden])~main{visibility:hidden}
+article canvas{margin:8px auto;height:auto!important}#page.cover{padding:0;background:#091629;display:flex;align-items:center}#page.cover[hidden]{display:none}#page.cover article{width:100%;background:linear-gradient(transparent 57%,#071327 80%),left top/300% auto no-repeat url(./castle.png);border:0;border-radius:0;padding:0 20px 18px;display:flex;flex-direction:column;justify-content:flex-end;height:min(100dvh,780px);min-height:420px}#page.cover :is(small,h1,canvas,p){display:none}#page.cover button{min-height:49px}#page.cover article:before{content:"";flex:1}
+#page.cover article{background-size:100% 100%,300% 100%}
+section{isolation:isolate;background:none}section:before{content:"";position:absolute;inset:0;background:center/100% 100% url(./forest.png);filter:var(--tint);z-index:-1}
+#slots button.frozen{background:#59bdf3;box-shadow:inset 0 0 14px white}#tip{font-size:clamp(10px,3.1vw,13px)}article button{line-height:1.45}#warn:not(:empty){font-size:12px;pointer-events:none}#slots button{touch-action:none}header{gap:3px}header button{font-size:12px}#perf{font-size:10px}#money{white-space:nowrap}#page{padding-top:max(4vh,env(safe-area-inset-top))}#page.cover article{padding-bottom:max(18px,env(safe-area-inset-bottom))}
+.channel{text-align:left;padding:10px 12px 4px;margin:8px 0;background:#0a172b;border:1px solid #637495;border-radius:12px}.channel strong{float:right;color:#ffdc83;font-variant-numeric:tabular-nums}.adjust{display:flex;align-items:center;gap:8px;margin-top:4px}.adjust button{margin:0;width:44px;font-size:20px}.adjust input{min-width:0;flex:1;accent-color:#ffc45e;height:44px;touch-action:pan-y}#page:has(.mix) article{padding-top:12px}#page:has(.mix) article p{font-size:12px;margin:7px 0}#page:has(.mix) h1{font: bold 24px system-ui}
+</style>
+<audio id=music src="./theme.mp3" loop></audio><div id=warn></div><div id=page>読み込み中…</div><main><header><button id=night></button><div>☀ LAST WALL<small id=perf>最後の城壁</small></div><b id=money></b><button id=cap></button><button id=pause>Ⅱ</button></header>
+<section><canvas id=field width=800 height=1000></canvas><div id=boss hidden></div><div id=panel></div><div id=tip></div></section>
+<div id=slots></div><div id=life>城壁HP<progress id=bar max=1000 value=1000></progress><span id=hp></span></div>
+<footer><button id=buy class=gold>召喚<small>50 G</small></button></footer>
+<nav><select id=kind></select><button id=order>指定 75G</button><button id=sell>売却</button><button id=go class=gold>戦闘開始</button></nav></main>
+<script>
+const $=id=>document.getElementById(id),ctx=$('field').getContext('2d'),img=new Image(),art=[],names='弓兵 炎術師 氷術師 雷術師 砲撃兵 毒術師 神官 吟遊詩人'.split(' '),buttons=[]
+let n=7,size=6,mode='準備',coins,wall,t,units,enemies,queue,fx,cd,sel,aim,ice,guard,kills,seq,load=0,light=false,frames=0,elapsed=0,fps=0,drag
+names.forEach((a,i)=>$('kind').add(new Option(a,i)))
+;['☄ 隕石','❄ 凍結','ϟ 天雷','⛨ 結界'].forEach((a,i)=>{let b=document.createElement('button');b.style.background='radial-gradient('+['#ce4915','#2687cc','#8748d3','#c88417'][i]+',#111831)';b.onclick=()=>skill(i);buttons.push(b);document.querySelector('footer').append(b)})
+function msg(a){$('tip').textContent=a}
+function soldier(k,r=1){return {k,r,next:0,count:0}}
+const enemy={"G": {"name": "ゴブリン", "sprite": 8, "hp": 36, "speed": 8, "attack": 10, "behavior": 8, "image": ""}, "S": {"name": "骸骨", "sprite": 9, "hp": 24, "speed": 9, "attack": 8, "behavior": 9, "image": ""}, "N": {"name": "死霊術師", "sprite": 10, "hp": 85, "speed": 6, "attack": 15, "behavior": 10, "image": ""}, "X": {"name": "爆弾兵", "sprite": 11, "hp": 48, "speed": 12, "attack": 65, "behavior": 11, "image": ""}, "B1": {"name": "オークキング", "sprite": 12, "hp": 1250, "speed": 4, "attack": 55, "behavior": 12, "image": ""}, "D": {"name": "闇術師", "sprite": 13, "hp": 70, "speed": 6, "attack": 12, "behavior": 13, "image": ""}, "T": {"name": "トロール", "sprite": 14, "hp": 150, "speed": 5, "attack": 22, "behavior": 14, "image": ""}, "I": {"name": "鉄甲騎士", "sprite": 15, "hp": 105, "speed": 7, "attack": 18, "behavior": 15, "image": ""}, "W": {"name": "狼", "sprite": 16, "hp": 42, "speed": 15, "attack": 14, "behavior": 16, "image": ""}, "O": {"name": "オーク", "sprite": 17, "hp": 130, "speed": 6, "attack": 26, "behavior": 17, "image": ""}, "H": {"name": "ハーピー", "sprite": 18, "hp": 52, "speed": 11, "attack": 14, "behavior": 18, "image": ""}, "B2": {"name": "氷結の騎士王", "sprite": 19, "hp": 1450, "speed": 4, "attack": 60, "behavior": 19, "image": ""}, "B3": {"name": "邪竜ヴァルグ", "sprite": 20, "hp": 1700, "speed": 4, "attack": 65, "behavior": 20, "image": ""}}, stages=[{"night": 1, "waves": ["G5", "S5 G2", "G4"], "boss": null, "hp": 1.0, "attack": 1}, {"night": 2, "waves": ["G6", "S6 S2", "G4"], "boss": null, "hp": 1.12, "attack": 1}, {"night": 3, "waves": ["G7", "S7 W2", "S2 G2"], "boss": null, "hp": 1.24, "attack": 1}, {"night": 4, "waves": ["G8", "S8 O3", "W3 O3"], "boss": null, "hp": 1.36, "attack": 1}, {"night": 5, "waves": ["G9", "S9 I3", "O3 I3"], "boss": null, "hp": 1.48, "attack": 1}, {"night": 6, "waves": ["G10", "S10 H3", "I3 H3"], "boss": null, "hp": 1.6, "attack": 1}, {"night": 7, "waves": ["G11", "S11 N4", "X4 N4"], "boss": null, "hp": 1.72, "attack": 1}, {"night": 8, "waves": ["G12", "S12 X4", "H4 X4"], "boss": null, "hp": 1.84, "attack": 1}, {"night": 9, "waves": ["G13", "S13 T4", "D4 T4"], "boss": null, "hp": 1.96, "attack": 1}, {"night": 10, "waves": ["G14", "S14 D5", "T5 D5"], "boss": "B1", "hp": 2.08, "attack": 1}, {"night": 11, "waves": ["G6", "S6 G2", "G4"], "boss": null, "hp": 1.15, "attack": 1.15}, {"night": 12, "waves": ["G7", "S7 S2", "G4"], "boss": null, "hp": 1.29, "attack": 1.15}, {"night": 13, "waves": ["G8", "S8 W2", "S2 G2"], "boss": null, "hp": 1.43, "attack": 1.15}, {"night": 14, "waves": ["G9", "S9 O3", "W3 I3"], "boss": null, "hp": 1.56, "attack": 1.15}, {"night": 15, "waves": ["G10", "S10 I3", "O3 H3"], "boss": null, "hp": 1.7, "attack": 1.15}, {"night": 16, "waves": ["G11", "S11 H3", "I3 N3"], "boss": null, "hp": 1.84, "attack": 1.15}, {"night": 17, "waves": ["G12", "S12 N4", "X8"], "boss": null, "hp": 1.98, "attack": 1.15}, {"night": 18, "waves": ["G13", "S13 X4", "H4 T4"], "boss": null, "hp": 2.12, "attack": 1.15}, {"night": 19, "waves": ["G14", "S14 T4", "D8"], "boss": null, "hp": 2.25, "attack": 1.15}, {"night": 20, "waves": ["G15", "S15 D5", "T5 G5"], "boss": "B2", "hp": 2.39, "attack": 1.15}, {"night": 21, "waves": ["G7", "S7 G2", "G4"], "boss": null, "hp": 1.3, "attack": 1.3}, {"night": 22, "waves": ["G8", "S8 S2", "G4"], "boss": null, "hp": 1.46, "attack": 1.3}, {"night": 23, "waves": ["G9", "S9 W2", "S2 G2"], "boss": null, "hp": 1.61, "attack": 1.3}, {"night": 24, "waves": ["G10", "S10 O3", "W3 H3"], "boss": null, "hp": 1.77, "attack": 1.3}, {"night": 25, "waves": ["G11", "S11 I3", "O3 N3"], "boss": null, "hp": 1.92, "attack": 1.3}, {"night": 26, "waves": ["G12", "S12 H3", "I3 X3"], "boss": null, "hp": 2.08, "attack": 1.3}, {"night": 27, "waves": ["G13", "S13 N4", "X4 T4"], "boss": null, "hp": 2.24, "attack": 1.3}, {"night": 28, "waves": ["G14", "S14 X4", "H4 D4"], "boss": null, "hp": 2.39, "attack": 1.3}, {"night": 29, "waves": ["G15", "S15 T4", "D4 G4"], "boss": null, "hp": 2.55, "attack": 1.3}, {"night": 30, "waves": ["G16", "S16 D5", "T5 S5"], "boss": "B3", "hp": 2.7, "attack": 1.3}], chapters=[{"name": "黄昏の防衛線", "story": ["リナ「七つの王国の旗が、今は一つの城に。最初の矢をお願いします」", "ノア「森の奥で骨が立ち上がったんです。あの杖を持つ魔物が…」", "ガルド「王冠の奴が来るぞ。あの斧に門を叩かせるな！」"], "end": "王冠の裏に氷の紋章が刻まれていた。北の空に亀裂が走る。"}, {"name": "凍てつく絶望", "story": ["エルナ「亀裂の冷気が城を包んでいます。氷の王が鍵を持つはずです」", "ノア「矢筒が凍っても、今度は逃げません」", "リナ「青い光は凍結の予告。攻撃役を分散させて！」"], "end": "砕けた氷の奥に竜の瞳が開く。雪が灰に変わった。"}, {"name": "終焉の夜", "story": ["エルナ「亀裂の主は邪竜ヴァルグ。夜明けまでに封じましょう」", "ガルド「最後の鉄は、あの見習いの槍に使ったよ」", "ノア「僕が門を支えます。指揮官、竜を！」"], "end": "最後の一矢が竜を貫き、雲の隙間から光が差した。"}], maxChapter=chapters.length
+const upgrades='城壁耐久 攻撃力 攻撃速度 初期資金 技の短縮 撃破収入 配置枠'.split(' '),limits=[10,10,10,10,5,5,6],prices=[30,40,40,30,60,50,80]
+const powers='剣の誓い 速射 遠眼鏡 石積み 狙い撃ち 深手 貫通矢 炎の輪 永久凍土 連鎖 重砲 猛毒 祈り 共鳴 戦利品 調達 夜間手当 合成還元 修復 堅城 障壁 緊急修理 追撃 巨人狩り 氷砕 誘爆 流星群 再起 時間停止 神速'.split(' ')
+const detail='攻撃＋12% 速度＋10% 射程＋8 城壁HP＋120 会心率＋5% 会心倍率＋0.25 貫通＋1 炎の半径＋3 凍結＋0.5秒 雷撃＋1 砲撃半径＋3 毒＋1秒 回復＋25% 鼓舞範囲＋1 収入＋25% 通常召喚−5G 防衛報酬＋20G 合成時＋5G 即時回復200・余りは盾 被害−8% 毎夜盾＋80 瀕死時に回復100 10%で追撃 重装とボスに＋20% 凍結中＋30% 撃破時周囲に15 12秒ごとに隕石 1回だけ復活 15秒ごとに時間停止 攻撃速度＋40%'.split(' ')
+const page=$('page'),music=$('music')
+let db={ver:2,rev:0,gems:0,clear:0,lv:limits.map(()=>0),seen:{},kills:0,record:0,vol:1,sfx:1,audioVersion:1},run,stage,ex,shield,emergency,practice=false,locked=false,ac
+const validNum=x=>Number.isFinite(x)&&x>=0
+function validLv(x){return Array.isArray(x)&&x.length===7&&x.every((v,i)=>Number.isInteger(v)&&v>=0&&v<=limits[i])}
+function valid(x){
+if(!(x&&x.ver===2&&validLv(x.lv)&&Number.isSafeInteger(x.rev)&&x.rev>=0&&x.seen&&typeof x.seen=='object'&&!Array.isArray(x.seen)&&[x.gems,x.clear,x.kills,x.record,x.sfx,x.vol].every(validNum)&&x.sfx<=1&&x.vol<=1&&Number.isInteger(x.clear)&&x.clear<=maxChapter))return false
+const y=x.run;if(!y)return true
+return Number.isSafeInteger(y.n)&&y.n>0&&(y.ex||y.n<=stages.length)&&validLv(y.lv)&&validNum(y.coins)&&validNum(y.shield)&&validNum(y.wall)&&y.wall>0&&Number.isInteger(y.draw)&&y.draw>=0&&y.first.length===4&&y.first.every(k=>Number.isInteger(k)&&k>=0&&k<8)&&y.cd.length===4&&y.cd.every(validNum)&&y.p.length===31&&y.p.every((v,i)=>Number.isInteger(v)&&v>=0&&v<=(i>=27?1:3))&&y.units.length===6+y.lv[6]&&y.units.every(u=>u===null||Number.isInteger(u.k)&&u.k>=0&&u.k<8&&Number.isInteger(u.r)&&u.r>=1&&u.r<=5&&validNum(u.next)&&validNum(u.count))&&(!y.choices||y.choices.length===3&&new Set(y.choices.map(Math.abs)).size===3&&y.choices.every(v=>Number.isInteger(v)&&(v>=1&&v<=30||[-19,-17,-27].includes(v))))}
+function read(){
+let count=0,ok=[]
+try{for(let i=0;i<2;i++){let raw=localStorage.getItem('lastwall2.'+i);if(raw===null)continue;count++;try{let x=JSON.parse(raw);if(valid(x))ok.push(x)}catch{}}
+if(ok.length){db=ok.sort((a,b)=>b.rev-a.rev)[0];if(ok.length<count)$('warn').textContent='正常な保存データから復旧しました'}else if(count){locked=true;$('warn').textContent='保存破損・上書き停止中'}}catch{fail()}
+light=!!db.light
+if(!db.audioVersion&&db.vol===0&&db.sfx===.25)db.vol=db.sfx=1
+db.audioVersion=1
+try{let a=JSON.parse(localStorage.getItem('lastwall2.audio'));if(a&&[a.vol,a.sfx].every(v=>validNum(v)&&v<=1)){db.vol=a.vol;db.sfx=a.sfx}}catch{}
+}
+function fail(){$('warn').textContent='未保存・この画面を閉じると進行が失われます'}
+function save(){if(practice||locked)return;try{let rev=db.rev+1;localStorage.setItem('lastwall2.'+rev%2,JSON.stringify({...db,rev}));db.rev=rev;$('warn').textContent=''}catch{fail()}}
+let musicGain,effectsGain,mediaSource
+function audioStart(){
+ if(document.hidden)return
+ if(!ac)try{
+  ac=new (window.AudioContext||window.webkitAudioContext)()
+  effectsGain=ac.createGain();effectsGain.gain.value=db.sfx;effectsGain.connect(ac.destination)
+  const node=ac.createGain();node.gain.value=db.vol;node.connect(ac.destination)
+  mediaSource=ac.createMediaElementSource(music);mediaSource.connect(node);musicGain=node
+ }catch{}
+ if(ac&&ac.state!='running')ac.resume().catch(()=>{})
+ if(musicGain)musicGain.gain.value=db.vol
+ else try{music.volume=db.vol}catch{}
+ if(effectsGain)effectsGain.gain.value=db.sfx
+ if(!db.vol)music.pause()
+ else if(music.paused)music.play().catch(()=>{})
+}
+function sound(f=620){
+ if(!db.sfx||!effectsGain||document.hidden)return
+ let o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f;o.frequency.exponentialRampToValueAtTime(f/2,ac.currentTime+.13);g.gain.value=.3;g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+.15);o.connect(g).connect(effectsGain);o.start();o.stop(ac.currentTime+.16)
+}
+document.addEventListener('click',audioStart,true)
+function storeVolume(){
+ try{localStorage.setItem('lastwall2.audio',JSON.stringify({vol:db.vol,sfx:db.sfx}))}catch{fail()}
+}
+function show(title,sub='',portrait=-1){
+page.className=title=="LAST WALL"?"cover":"";page.hidden=false;page.innerHTML='<article><small>✦　A U R O R A　✦</small><h1></h1><p></p></article>';page.scrollTop=0;page.querySelector('h1').textContent=title;page.querySelector('p').innerText=sub
+if(portrait>=0){let c=document.createElement('canvas');c.width=c.height=240;c.style.width='132px';c.getContext('2d').drawImage(art[portrait],0,0);page.querySelector('p').before(c)}}
+function btn(label,go,gold=false,off=false){let b=document.createElement('button');b.innerText=label;b.disabled=off;if(gold)b.className='gold';b.onclick=()=>{sound();go()};page.firstChild.append(b);return b}
+function title(){show('LAST WALL','― 最後の城壁 ―\n七つの王国が滅び、最後の砦に夜が来る。',21);btn(db.intro?'城塞へ':'はじめる',()=>{if(db.intro)return home();show('最後の砦','リナ「指揮官、森に赤い光が見えます。\n夜明けまで、この城を守りましょう！」',21);db.intro=true;save();btn('防衛訓練へ',train,true);btn('スキップ',home)},true);btn('音量・演出設定',()=>settings(title))}
+function home(){drag=null;practice=false;mode='ホーム';run=null;show('城塞アウロラ','◆ '+db.gems+'　｜　討伐 '+db.kills+'　｜　攻略 '+db.clear+'章',21)
+if(db.run)btn('続きから　'+(db.run.ex?'EX ':db.run.elite?'精鋭 ':'')+'第'+db.run.n+'夜',resume,true)
+btn('出撃する',choose,!db.run);btn('城塞強化　◆ '+db.gems,upgrade);btn('図鑑　'+Object.keys(db.seen).length+' / '+(70+Object.keys(enemy).length),()=>book(0));btn('実績',badges);btn('防衛訓練',train);btn('音量・演出設定',()=>settings(home))}
+let elite=false;function choose(){show('章を選択','各章10夜。敗北すると章の最初から再挑戦。')
+btn(elite?'難易度　精鋭（敵HP増加）':'難易度　通常（タップで変更）',()=>{elite=!elite;choose()});chapters.forEach((c,i)=>btn((i>db.clear?'🔒 ':'')+'第'+(i+1)+'章　'+c.name,()=>launch(i),i==db.clear,i>db.clear))
+btn('無限防衛　最高 '+db.record+'夜',()=>launch(-1),false,db.clear<maxChapter);btn('戻る',home)}
+function train(){practice=true;launch(0)}
+function launch(i){if(!practice&&db.run&&!confirm('進行中の挑戦を終了し、新しく始めますか？'))return
+let lv=practice?limits.map(()=>0):db.lv.slice(),a=practice?0:Math.floor(Math.random()*4)
+run={elite:!practice&&i>=0&&elite,n:Math.max(0,i)*10+1,ex:i<0,p:Array(31).fill(0),lv,coins:200+10*lv[3],wall:1000+50*lv[0],shield:0,units:Array(6+lv[6]).fill(null),cd:[0,0,0,0],draw:0,first:[a,practice?1:Math.floor(Math.random()*8),a,practice?2:Math.floor(Math.random()*8)],clean:true}
+if(practice){show('防衛訓練','① 召喚を4回押す。\n② 弓兵2体を順にタップして合成。\n③ 戦闘開始後、隕石を選び敵の列をタップ。\n④ 勝利後に能力を選び、城塞強化を試そう。\n訓練中は本編の記録を変更しません。',21);btn('試してみる',prepare,true);btn('スキップ',home);return}
+db.run=run;save();story()}
+function resume(){run=db.run;elite=!!run.elite;if(run.choices)return selectPower();prepare()}
+function story(){let c=chapters[Math.floor((run.n-1)/10)%maxChapter],j=run.n%10
+if(run.ex||![1,5,0].includes(j))return prepare()
+show(c.name,c.story[j==1?0:j==5?1:2],j?21:enemy[stages[run.n-1].boss].sprite);btn('防衛準備へ',prepare,true);btn('スキップ',prepare)}
+const P=i=>run.p[i],L=i=>run.lv[i],maxHP=()=>1000+L(0)*50+120*P(4),cost=()=>50-5*P(16)
+function checkpoint(){if(mode!='準備'||practice)return;Object.assign(run,{coins,wall,units:structuredClone(units)});if(run.merged)db.merge=true;Object.assign(db.seen,run.found);units.forEach(u=>{if(u)db.seen['u'+u.k+u.r]=1});save()}
+function prepare(){
+$('perf').textContent=run.ex?'無限防衛':chapters[Math.floor((run.n-1)/10)].name;
+ctx.clearRect(0,0,800,1000);page.hidden=true;drag=null;dead=[];rage=0;frames=elapsed=acc=0;mode='準備';t=ice=guard=kills=seq=0;enemies=[];queue=[];fx=[];sel=-1;aim=false;emergency=false
+run.hurt=false;run.found={};run.merged=false;n=run.n;ex=run.ex;stage=stages[(n-1)%stages.length];if(run.elite){stage={...stage,hp:stage.hp*(1.15+((n-1)%10)*.24+Math.floor((n-1)/10)*.20)};$('perf').textContent='精鋭'}wall=run.wall;shield=Math.min(maxHP(),run.shield+80*P(21));coins=run.coins;units=structuredClone(run.units);size=units.length;cd=run.cd.slice()
+stage.waves.forEach((g,j)=>{let a=[];for(let pack of g.split(' ')){let [,key,num]=pack.match(/^([A-Z]+)(\d+)$/);a.push(...Array(+num).fill(key))}a.forEach((k,i)=>queue.push([270*j+Math.floor(240*i/a.length),k]))})
+if(stage.boss)queue.push([360,stage.boss]);queue.sort((a,b)=>a[0]-b[0])
+document.querySelector('section').style.setProperty('--tint',['none','hue-rotate(145deg) saturate(.72)','hue-rotate(-45deg)'][Math.floor((stage.night-1)/10)%3])
+$('bar').max=maxHP();$('panel').hidden=true;msg(practice?'訓練：4体召喚して弓兵を合成':'襲来　'+[...new Set(queue.map(x=>enemy[x[1]].name))].join('・'));ui()}
+function settings(back){
+ show('音量・演出設定','普段の音量は端末のメディア音量で調整できます。\n下の設定はゲーム内だけに適用されます。')
+ let box=document.createElement('div');box.className='mix';page.firstChild.append(box)
+ for(let [k,name] of [['vol','BGM'],['sfx','効果音']]){
+  let row=document.createElement('div'),a=document.createElement('input'),v=document.createElement('strong')
+  row.className='channel';row.append(name,v);a.type='range';a.min=0;a.max=100;a.step=1;a.value=Math.round(db[k]*100);a.setAttribute('aria-label',name);v.textContent=a.value+'%'
+  function change(x){a.value=x;db[k]=Number(a.value)/100;v.textContent=a.value+'%';audioStart();storeVolume()}
+  a.oninput=()=>change(a.value);a.onchange=()=>{if(k=='sfx')sound()}
+  let line=document.createElement('div');line.className='adjust'
+  for(let d of [-1,1]){let b=document.createElement('button');b.innerText=d<0?'−':'＋';b.setAttribute('aria-label',name+(d<0?'を下げる':'を上げる'));b.onclick=()=>{change(+a.value+d);if(k=='sfx')sound()};line.append(b);if(d<0)line.append(a)}
+  row.append(line);box.append(row)
+ }
+ btn('端末音量に合わせる（両方100%）',()=>{db.vol=db.sfx=1;audioStart();storeVolume();settings(back)})
+ btn(light?'演出　軽減':'演出　通常',()=>{db.light=light=!light;save();settings(back)});btn('戻る',back,true)
+}
+function upgrade(){show('城塞強化','◆ '+db.gems+'　次の挑戦から適用')
+upgrades.forEach((x,i)=>{let v=db.lv[i],g=prices[i]*(v+1);btn(x+'　Lv.'+v+'　'+(v<limits[i]?['HP＋50','＋3%','＋2%','＋10G','−5%','＋10%','＋1枠'][i]+'　':'')+''+(v==limits[i]?'MAX':'◆ '+g),()=>{if(db.lv[i]===v&&db.gems>=g&&v<limits[i]){db.gems-=g;db.lv[i]++;save();upgrade()}},false,v>=limits[i]||db.gems<g)});btn('戻る',home,true)}
+function rows(items){let a=document.createElement('div');a.className='rows';for(let [ok,label] of items){let d=document.createElement('div');d.textContent=(ok?'✦ ':'◇ ')+label;d.style.opacity=ok?1:.52;a.append(d)}page.firstChild.append(a)}
+function book(i){show('王国図鑑');btn('戻る',home);['兵士','魔物','能力'].forEach((x,j)=>btn(x,()=>book(j),i==j).style.width='31%')
+rows([names.flatMap((x,k)=>[1,2,3,4,5].map(r=>[db.seen['u'+k+r],x+' ★'+r])),Object.entries(enemy).map(([k,v])=>[db.seen[k],v.name+'　HP '+v.hp]),powers.map((x,j)=>[db.seen['p'+(j+1)],x])][i])}
+function badges(){let total=Object.keys(db.seen),a=[db.win,db.merge,...[3,4,5].map(r=>total.some(k=>k[0]=='u'&&k.endsWith(r))),...[100,1000,10000].map(x=>db.kills>=x),...[1,2,3].map(x=>db.clear>=x),db.perfect,db.clean,db.lv[6]==6,names.every((x,i)=>total.some(k=>k.startsWith('u'+i))),Object.keys(enemy).every(k=>db.seen[k]),total.filter(x=>x[0]=='p').length==30,total.length==70+Object.keys(enemy).length,db.record>=20,db.record>=50]
+show('実績',a.filter(Boolean).length+' / 20');rows('初勝利 初合成 ★3 ★4 ★5 討伐100 討伐1000 討伐10000 森林突破 雪原突破 魔界突破 無傷の夜 無傷の章 12枠 全兵種 全魔物 全能力 図鑑完成 EX20 EX50'.split(' ').map((x,i)=>[a[i],x]));btn('戻る',home,true)}
+function finish(){
+let won=wall>0;mode=won?'防衛成功':'防衛失敗';drag=null;aim=false;hud();sound(won?1100:140)
+if(practice){show(mode,'訓練の記録は本編に影響しません。');if(won)btn('強化を選ぶ',()=>{show('強化訓練','毎夜、3つから1つを選びます。');[0,1,3].forEach(i=>btn(powers[i]+'　'+detail[i],()=>{show('城塞強化','獲得した結晶で、次の挑戦を有利にできます。');btn('訓練用の結晶で城壁を強化',()=>{show('訓練完了','城壁HP 1000 → 1050\n本編では城塞ホームから強化できます。');btn('ホーム',home,true)})}))},true);btn('訓練をやり直す',train);btn('ホーム',home);return}
+db.kills+=kills;Object.assign(db.seen,run.found);if(run.merged)db.merge=true
+if(!won){db.run=null;save();show(ex?'無限防衛':'防衛失敗',ex?'防衛 '+(n-1)+'夜　最高 '+db.record+'夜':'第'+n+'夜　撃破 '+kills+'体\n結晶は保持されます。')
+if(ex)btn('戦績を共有',async()=>{let text='LAST WALL　無限防衛 '+(n-1)+'夜突破';try{await navigator.share({text})}catch{prompt('戦績をコピー',text)}})
+btn('再挑戦',()=>launch(ex?-1:Math.floor((n-1)/10)),true);btn('ホーム',home);return}
+let boss=!!stage.boss,reward=boss?100:20;db.gems+=reward;db.win=true;if(!run.hurt)db.perfect=true;else run.clean=false
+if(ex)db.record=Math.max(db.record,n)
+if(boss&&!ex){db.clear=Math.max(db.clear,n/10);if(run.clean)db.clean=true;db.run=null;save();show('第'+n/10+'章　防衛成功','◆ ＋100\n'+chapters[n/10-1].end,21)
+if(n==stages.length)btn('夜明けへ',()=>{show('夜明け','亀裂が閉じた。城門の向こうから、鳥の声がする。\nリナ「指揮官。今日は私が門を開けます」\n\n無限防衛が解放されました。',21);btn('城塞へ',home,true)},true);else btn('次の章へ',choose,true);btn('ホーム',home);return}
+db.run=run;Object.assign(run,{n:n+1,coins:coins+120+20*P(17),wall,shield,units:units.map(u=>u?soldier(u.k,u.r):null),cd:cd.map(x=>Math.max(0,x-t)),extra:false})
+if(!boss){let a=[];for(let i=1;i<=30;i++){let k=i==25?2:i-7;if((i>=7&&i<=14||i==25)&&!units.some(u=>u?.k===k))continue;if(P(i)<(i>=27?1:3))a.push(i)}
+let choices=[];while(choices.length<3&&a.length){let pool=a.flatMap(i=>Array(i>=27?1:10).fill(i)),x=pool[Math.floor(Math.random()*pool.length)];choices.push(x);a=a.filter(i=>i!=x)}
+for(let i of [19,17,27])if(choices.length<3&&!choices.includes(i))choices.push(-i)
+run.choices=choices}
+save();show(mode,(run.elite?'精鋭　':'')+'第'+n+'夜　撃破 '+kills+'体　'+(t/30).toFixed(1)+'秒\n◆ ＋'+reward+'　／　＋'+(120+20*P(17))+' G',0);btn(boss?'次の夜へ':'強化を選ぶ',boss?prepare:selectPower,true);btn('中断してホームへ',home)}
+function selectPower(){show('強化を選択','次の夜に備え、1つ選んでください。')
+for(let x of run.choices){let i=Math.abs(x);btn(powers[i-1]+'　'+(x<0?({17:'即時80G',19:'回復200',27:'次夜だけ追加流星'})[i]:detail[i-1]),()=>{if(!run?.choices)return;delete run.choices;db.seen['p'+i]=1;if(x>0)run.p[i]++;if(i==4)run.wall+=120;if(i==19){run.shield+=Math.max(0,run.wall+200-maxHP());run.wall=Math.min(maxHP(),run.wall+200)}if(x==-17)run.coins+=80;if(x==-27)run.extra=true;save();story()},i>=27)}}
+function menu(){page.hidden=true;$('panel').hidden=true;$('tip').style.bottom=mode=='戦闘'?'8%':'2%';if(mode=='一時停止'){show('一時停止','第'+n+'夜　撃破 '+kills+'体');btn('再開',start,true);btn('音量・演出設定',()=>settings(menu));btn(practice?'訓練終了':'中断してホームへ（当夜開始時に戻る）',home)}}
+function damage(d){if(t<guard)return;let a=Math.max(0,Math.round(d*(1-.08*P(20))));let block=Math.min(a,shield);shield-=block;a-=block;if(a)run.hurt=true;wall=Math.max(0,wall-a);if(wall&&wall<=maxHP()*.3&&P(22)&&!emergency){emergency=true;wall+=100*P(22)}if(!wall&&P(28)&&!run.revive){run.revive=true;wall=Math.ceil(maxHP()*.4);msg('再起！')}}
+function ui(){
+if(mode=='準備')checkpoint();$('buy').innerHTML='召喚<small>'+cost()+' G</small>';let ready=mode=='準備',active=mode=='戦闘'||ready
+$('money').textContent=Math.floor(coins)+' G';$('cap').textContent='城塞';$('night').textContent='第'+n+'夜';$('night').disabled=true;$('cap').disabled=!ready;$('pause').disabled=mode!='戦闘'
+$('buy').disabled=!active||coins<cost()||!units.includes(null);$('order').disabled=!ready||run.draw<4||coins<75||!units.includes(null);$('sell').disabled=practice||!ready||sel<0;$('go').disabled=!ready;$('go').textContent=ready?'戦闘開始':'防衛中';$('kind').disabled=!ready
+$('slots').innerHTML=''
+units.forEach((u,i)=>{let b=document.createElement('button');b.dataset.i=i;if(sel==i)b.className='on';if(u){b.title=names[u.k];b.setAttribute('aria-label',names[u.k]+' ★'+u.r);let c=document.createElement('canvas');c.width=c.height=128;b.style.borderColor=["","#aea697","#7eda8c","#68bdff","#d697ff","#ffcb43"][u.r];c.getContext('2d').drawImage(art[u.k],0,0,128,128);b.append(c);let e=document.createElement('em');e.textContent='★'+u.r;b.append(e)}else b.textContent='＋'
+b.onpointerdown=e=>{if(active){drag=i;e.preventDefault()}};$('slots').append(b)})
+hud()
+}
+function hud(){if(mode=='戦闘')Array.from($('slots').children).forEach((b,i)=>{b.classList.toggle('frozen',units[i]?.frost>t)}); $('bar').value=wall;$('hp').textContent=wall+' / '+maxHP()+(shield?' ＋'+shield:'')
+buttons.forEach((b,i)=>{b.disabled=mode!='戦闘'||cd[i]>t;b.className=i==0&&aim?'on':'';let label='<strong>'+['☄','❄','ϟ','⛨'][i]+'</strong>'+(cd[i]>t?Math.ceil((cd[i]-t)/30)+'秒':['隕石','凍結','天雷','結界'][i]);if(b.innerHTML!=label)b.innerHTML=label})
+let v=enemies.find(e=>e.boss&&e.h>0);$('boss').hidden=!v;if(v)$('boss').textContent='♛ '+enemy[v.key].name+'　'+Math.ceil(v.h)+' / '+v.max
+}
+document.onpointercancel=()=>drag=null
+document.onpointerup=e=>{if(drag==null)return;let i=drag;drag=null;let b=document.elementFromPoint(e.clientX,e.clientY)?.closest('[data-i]');if(!b||!['準備','戦闘'].includes(mode))return;let j=+b.dataset.i
+if(i==j){if(sel<0||sel==j){sel=sel==j||!units[j]?-1:j;msg(sel<0?'ユニットを選択':names[units[j].k]+'　'+['高速・対空','範囲炎上・対空','減速・対空','連鎖・対空','地上・押し戻し','地上・継続毒','城壁を修復','隣接速度上昇'][units[j].k]+'　移動先をタップ');ui();return}i=sel}
+let a=units[i],d=units[j];if(!a)return
+if(d&&a.k==d.k&&a.r==d.r&&a.r<5){d.r++;sound(970);coins+=5*P(18);run.merged=true;run.found["u"+d.k+d.r]=1;d.next=Math.max(a.next,d.next);units[i]=null;msg('✦ '+names[d.k]+' が ★'+d.r+' に進化！')}else{units[i]=d;units[j]=a;msg('配置を変更しました')}sel=-1;ui()}
+function buy(cost){if(cost==75&&(mode!='準備'||run.draw<4))return;let i=units.indexOf(null);if(i<0||coins<cost)return;coins-=cost;units[i]=soldier(cost!=75?(run.draw++<4?run.first[run.draw-1]:Math.floor(Math.random()*8)):+$('kind').value);sound(420);run.found['u'+units[i].k+'1']=1;msg(practice?(run.draw<4?'召喚をあと'+(4-run.draw)+'回':'弓兵を2体、順にタップして合成'):names[units[i].k]+' を召喚');sel=-1;ui()}
+$('buy').onclick=()=>buy(cost());$('order').onclick=()=>buy(75)
+$('sell').onclick=()=>{let u=units[sel];if(!u)return;if(u.k<4&&queue.some(q=>enemy[q[1]].behavior==18)&&units.filter(a=>a&&a.k<4).length===1)return msg('飛行敵が出るため最後の対空役は残します');if(u.k<6&&units.filter(a=>a&&a.k<6).length==1)return msg('最後の攻撃役は売却できません');let g=10*2**(u.r-1);if(confirm(names[u.k]+'を'+g+'Gで売却？')){coins+=g;units[sel]=null;sel=-1;ui()}}
+$('cap').onclick=home
+function start(){drag=null;last=performance.now();
+if(mode=='準備'){
+if(practice&&run.draw<4)return msg('召喚をあと'+(4-run.draw)+'回押してください');if(practice&&!run.merged)return msg('同じ弓兵を2体、順にタップ');if(!units.some(u=>u&&u.k<6))return msg('まず攻撃役を召喚してください')
+if(queue.some(x=>enemy[x[1]].behavior==18)&&!units.some(u=>u&&u.k<4)){if(!confirm('飛行敵が出現します。攻撃役1体を同格の弓兵へ無料交換しますか？'))return;units.find(u=>u&&u.k<6).k=0}
+checkpoint();run=structuredClone(run)}
+mode='戦闘';sel=-1;aim=false;msg(practice?'隕石を選び、敵がいる場所をタップ':'自動迎撃中　•　下のボタンで必殺技');menu();ui()}
+$('go').onclick=start;$('pause').onclick=()=>{if(mode=='戦闘'){mode='一時停止';drag=null;menu();ui()}}
+document.onvisibilitychange=()=>{if(document.hidden){music.pause();$('pause').click()}}
+const color=['#ffec9c','#ff7620','#7cecff','#b78bff','#ffb634','#bcff42']
+let dead=[],rage=0
+function spawn(key,rev=false){
+let a=enemy[key],k=a.behavior,boss=key==stage.boss,b=Math.floor((n-1)/10),h=Math.ceil(a.hp*(ex?(1+.12*((n-1)%10))*Math.min(10000,1.15**b):stage.hp)),d=Math.ceil(a.attack*(ex?Math.min(10000,1.08**b):stage.attack)),id=seq++
+enemies.push({key,boss,k,id,h:rev?h/2:h,max:h,v:a.speed,d,x:boss?400:116+(id*229)%568,z:100,born:t,next:0,slow:0,frozen:0,hits:0,rev,hit:0,dots:{}})}
+function Y(e){return 795-e.z*5.9}
+function effect(x,y,c,x0,y0,r=38){fx.push({x,y,c,x0,y0,r,t})}
+function hit(e,d,blast=true){if(e.armor>t)d*=.7;if(e.h<=0)return;e.h-=Math.max(1,Math.round(d));e.hit=t+4;if(e.h<=0){kills++;run.found[e.key]=1;if(blast&&P(26))enemies.filter(x=>x.h>0&&Math.abs(x.z-e.z)<=6).forEach(x=>hit(x,P(26)*15,false));effect(e.x,Y(e),'#ffce56',null,null,70);if(!e.rev){coins=Math.round(100*(coins+2*(1+.1*L(5)+.25*P(15))))/100;if(e.k!=10&&!e.boss&&e.k!=18)dead.push(e.key);$('money').textContent=Math.floor(coins)+' G';$('buy').disabled=coins<cost()||!units.includes(null)}}}
+function skill(i,z){
+if(mode!='戦闘'||t<cd[i])return
+if(i==0&&z==null){aim=!aim;msg(aim?'戦場をタップで隕石落下 • 再選択で取消':'指定を取消');return}
+aim=false;cd[i]=t+Math.ceil([600,900,750,1350][i]*(1-.05*L(4)));sound(270);msg(['隕石落下','絶対零度','天雷','聖なる結界'][i])
+if(i==0){effect(400,795-z*5.9,'#ff7f26',100,-90,205);enemies.filter(e=>Math.abs(e.z-z)<=15).forEach(e=>hit(e,180))}
+if(i==1){ice=t+90;enemies.forEach(e=>e.frozen=Math.max(e.frozen,t+(e.boss?45:90)))}
+if(i==2)enemies.filter(e=>e.h>0).slice(0,6).forEach(e=>{hit(e,100);effect(e.x,Y(e),'#c795ff',e.x-60,0,90)})
+if(i==3)guard=t+150;hud()}
+$('field').onclick=e=>{if(aim)skill(0,Math.max(0,Math.min(100,(795-e.offsetY*1000/$('field').clientHeight)/5.9)))}
+function tick(){
+while(queue.length&&queue[0][0]<=t)spawn(queue.shift()[1])
+enemies.sort((a,b)=>a.z-b.z||a.id-b.id)
+units.forEach((u,i)=>{
+if(u?.k==6&&u.r==5&&t&&t%450==0)shield=Math.min(maxHP(),shield+80);if(!u||u.frost>t||u.k==7||u.next>t)return
+let k=u.k,m=[0,1,2.2,4.8,10.5,23][u.r],boost=0
+units.forEach((b,j)=>{if(b?.k==7&&(b.r==5||Math.abs(i%6-j%6)+Math.abs((i/6|0)-(j/6|0))<=1+P(14)))boost=Math.max(boost,[0,.05,.08,.12,.17,.25][b.r])})
+if(k==6){if(wall<maxHP()){wall=Math.min(maxHP(),wall+Math.round(8*m*(1+.25*P(13))));u.next=t+90}return}
+let a=enemies.filter(e=>e.h>0&&(e.k!=18||k<4)&&e.z<=[75,65,70,70,85,60][k]+8*P(3));if(!a.length)return
+u.next=t+Math.ceil([12,36,24,30,54,21][k]/(1+boost+.1*P(2)+.4*P(30)+.02*L(2)));u.count++
+let f=a[0],max=[u.r==5&&u.count%5==0?4:1+P(7),5,u.r==5?3:1,u.r==5?8:3+P(10),6,u.r==5?4:1][k]
+if(k==1||k==4)a=a.filter(e=>e.z-f.z<=(k==1?8+3*P(8):10+3*P(11))*(u.r==5?2:1))
+a.slice(0,max).forEach((e,j)=>{
+let dmg=[14,26,12,18,56,8][k]*m*(k==3?.8**j:j&&k==0?.5:1)
+dmg*= (1+.12*P(1)+.03*L(1))*(e.k==15&&(k==0||k==4)?(e.dots[5]?.end>=t?.65:.5):1)*(e.boss||[15,17].includes(e.k)?1+.2*P(24):1)*(e.frozen>t?1+.3*P(25):1)
+hit(e,dmg*(Math.random()<.05+.05*P(5)?1.5+.25*P(6):1));if(Math.random()<.1*P(23))hit(e,dmg)
+effect(e.x,Y(e)-30,color[k],(i%6+.5)*800/6,965,k==1?75:36)
+if(k==2){e.slow=t+60;if(++e.hits%4==0)e.frozen=Math.max(e.frozen,t+(Math.ceil((30+15*P(9))/(e.boss?2:1))))}
+if(k==4&&!e.boss)e.z=Math.min(100,e.z+4)
+if(k==1||k==5)e.dots[k]={d:Math.max(e.dots[k]?.d||0,m*(k==1?4:10)),end:t+(k==1?90:120+30*P(12))}
+})})
+if(t&&t%360==0&&(P(27)||run.extra)&&enemies.length){let z=enemies[0].z;effect(400,795-z*5.9,'orange',0,0,205);for(let e of enemies)if(Math.abs(e.z-z)<=15)hit(e,180*(P(27)+Number(!!run.extra)))}
+if(t&&t%450==0&&P(29))for(let e of enemies)e.frozen=Math.max(e.frozen,t+(e.boss?30:60))
+for(let e of enemies){
+if(wall<=0)break;let age=t-e.born
+for(let k in e.dots){let dot=e.dots[k];if(dot.end<t)delete e.dots[k];else if(t%30==0)hit(e,dot.d)}
+if(e.h<=0||e.frozen>t)continue
+if(e.k==10&&age>=150&&!e.cast){e.cast=true;if(dead.length)spawn(dead.pop(),true)}
+if(e.k==12&&age>=(e.cycle||240)){e.cycle=(e.cycle||240)+240;rage=t+120;msg('オークキングの咆哮！')}
+if(e.k==19&&age>=(e.cycle||240)){let cycle=e.cycle||240;e.cycle=cycle+240;if(cycle%480){msg('氷結予告！');e.castAt=t+30}else{e.armor=t+120;for(let j=0;j<3;j++)spawn('S')}}
+if(e.castAt&&e.castAt<=t){let u=units.find(u=>u&&u.k<6);if(u)u.frost=t+60;e.castAt=0}
+if(e.k==20&&age>=(e.cycle||240)){e.cycle=(e.cycle||240)+240;if(e.h<=e.max*.7)for(let j=0;j<4;j++)spawn('G');if(e.h>e.max*.7||e.h<=e.max*.35){msg('ブレス予告！');e.fire=t+30}}
+if(e.fire&&e.fire<=t){damage(50);e.fire=0;if(!wall)break}
+if(e.k==14&&age&&age%30==0)e.h=Math.min(e.max,e.h+Math.ceil(e.max*.03))
+let stop=e.k==13?30:0;e.z=Math.max(stop,e.z-e.v*(e.slow>t?.65:1)/30)
+if(e.z<=stop&&e.next<=t){e.next=t+(e.k==12&&e.h<=e.max/2?40:60);damage(e.d*(rage>t&&!e.boss?1.25:1));effect(e.x,839,'#ff613a',e.x,Y(e),65);if(e.k==11)e.h=0}
+}
+enemies=enemies.filter(e=>e.h>0);t++;fx=fx.filter(f=>t-f.t<15)
+if(!wall||!queue.length&&!enemies.length){finish();return}
+if(t%3==0)hud()
+}
+function draw(){
+let c=ctx;c.clearRect(0,0,800,1000)
+for(let i=enemies.length-1;i>=0;i--){let e=enemies[i],w=(e.boss?250:e.k==14?130:100)*(1-e.z*.003),x=e.x,y=Y(e)
+c.fillStyle='#100b185e';c.beginPath();c.ellipse(x,y,w*.39,w*.11,0,0,7);c.fill()
+c.save();c.translate(x,y);if(!light&&e.frozen<=t)c.rotate(.055*Math.sin(t*.3+e.id));c.drawImage(enemy[e.key].custom||art[enemy[e.key].sprite],-w/2,-w,w,w);c.restore()
+if(e.h<e.max||e.frozen>t){c.fillStyle='#321319';c.fillRect(x-32,y-w-7,64,8);c.fillStyle=e.frozen>t?'#75faff':'#ff694b';c.fillRect(x-32,y-w-7,64*e.h/e.max,8)}
+}
+for(let f of fx){let a=(t-f.t)/15;if(a<0||a>=1)continue;c.globalAlpha=1-a;c.strokeStyle=f.c;c.lineWidth=light?3:7
+if(f.x0!=null&&a<.5){c.beginPath();c.moveTo(f.x0,f.y0);c.lineTo(f.x,f.y);c.stroke()}
+if(!light&&f.r==205){c.fillStyle='#ffae23';c.beginPath();c.arc(f.x,f.y,55*(1-a),0,7);c.fill();c.fillStyle='#fff4aa';c.beginPath();c.arc(f.x,f.y,32*(1-a),0,7);c.fill()}if(!light){c.beginPath();c.arc(f.x,f.y,3+a*f.r,0,7);c.stroke();c.fillStyle=f.c+'44';c.fill()}}
+c.globalAlpha=1
+if(guard>t||ice>t){c.fillStyle=guard>t?'#ffcf4d66':'#72ddff55';c.fillRect(0,guard>t?780:0,800,1000)}
+if(mode=='戦闘'){
+let warn=enemies.find(e=>e.fire>t||e.castAt>t)
+if(warn){c.fillStyle='#921d16';c.fillRect(160,690,480,55);c.fillStyle='white';c.textAlign='center';c.font='bold 30px system-ui';c.fillText(warn.fire?'⚠ ブレス • 結界で防御':'⚠ 氷結攻撃',400,728);c.textAlign='left'}
+c.fillStyle='#091834d9';c.fillRect(0,940,800,60);c.fillStyle='#ffeabc';c.font='bold 28px system-ui';c.fillText((t/30).toFixed(1)+' s      撃破 '+kills+'      残り '+(queue.length+enemies.length)+' 体',30,980)}
+}
+let last=0,acc=0
+function frame(now){let delta=now-last;last=now
+if(mode=='戦闘'){acc+=Math.min(200,delta);while(acc>=1000/30&&mode=='戦闘'){tick();acc-=1000/30}elapsed+=delta;frames++;if(elapsed>=1000){fps=Math.round(frames*1000/elapsed);$('perf').textContent=fps+' fps  /  '+enemies.length+' 体';frames=elapsed=0}}
+if(mode=="戦闘")draw();requestAnimationFrame(frame)}
+function parse(img,cols,num){for(let i=0;i<num;i++){let c=document.createElement('canvas');c.width=c.height=240;let g=c.getContext('2d'),w=img.width/cols;g.drawImage(img,i%cols*w,Math.floor(i/cols)*w,w,w,0,0,240,240);let a=g.getImageData(0,0,240,240),d=a.data;for(let j=0;j<d.length;j+=4)if(d[j+1]>1.35*Math.max(d[j],d[j+2])+25)d[j+3]=0;g.putImageData(a,0,0);art.push(c)}}
+async function boot(){let more=new Image();img.src='./atlas.png';more.src='./extra.png';await Promise.all([img.decode(),more.decode()]);parse(img,4,16);parse(more,3,6)
+for(let e of Object.values(enemy))if(e.image){e.custom=new Image();e.custom.src=e.image;await e.custom.decode()}
+read();title();requestAnimationFrame(frame)}
+boot().catch(e=>{page.textContent='読込エラー '+e.message})
+</script></html>
